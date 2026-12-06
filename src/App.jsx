@@ -2,13 +2,9 @@ import "./App.css";
 
 import { useEffect, useState } from "react";
 import Nav from "./components/Nav";
-import { BrowserRouter as Router } from "react-router-dom";
-import { invoke } from "@tauri-apps/api/core";
+import { HashRouter as Router } from "react-router-dom";
 import Main from "./pages/main/Main";
 import { ImagesProvider } from "./context/imagesContext";
-import * as dialog from "@tauri-apps/plugin-dialog";
-import * as shell from "@tauri-apps/plugin-shell";
-import { check } from "@tauri-apps/plugin-updater";
 import { UpdateModal } from "./Update";
 
 function App() {

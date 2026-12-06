@@ -1,5 +1,5 @@
-import { invoke } from "@tauri-apps/api/core";
-import * as dialog from "@tauri-apps/plugin-dialog";
+import { exportAppearanceFile, importAppearanceFile } from "../../web/files";
+import { openFile, message } from "../../web/dialog";
 
 function Appearance() {
   return (
@@ -20,17 +20,9 @@ function Appearance() {
         }}
         onClick={async () => {
           try {
-            const path = await dialog.save({
-              title: "Save face file",
-            });
-
-            if (path) {
-              const success = await invoke("export_appearance", {
-                path,
-              });
-
-              await dialog.message(success);
-            }
+            // Unduh file face (<nama>.face) bila WASM mengembalikan bytes-nya.
+            const success = await exportAppearanceFile();
+            await message(success);
           } catch (error) {
             console.error(error);
           }
@@ -47,20 +39,14 @@ function Appearance() {
         }}
         onClick={async () => {
           try {
-            const path = await dialog.open({
-              title: "Select a face file",
-            });
-
-            if (path) {
-              const success = await invoke("import_appearance", {
-                path,
-              });
-
-              await dialog.message(success);
+            const picked = await openFile({ title: "Select a face file" });
+            if (picked) {
+              const success = await importAppearanceFile(picked);
+              await message(success);
             }
           } catch (error) {
             console.error(error);
-            await dialog.message(error, {
+            await message(error, {
               type: "error",
             });
           }

@@ -1,4 +1,5 @@
 import React, { createContext, useState, useEffect } from "react";
+import { asset } from "../web/asset";
 import allImages from "./allImages.json";
 
 export const ImagesContext = createContext();
@@ -11,10 +12,10 @@ export const ImagesProvider = ({ children }) => {
   useEffect(() => {
     const fetchData = async () => {
       const itemsLoaded = await Promise.all(
-        itemImages.map((x) => loadImage(`/assets/itemImages/${x}`)),
+        itemImages.map((x) => loadImage(asset(`assets/itemImages/${x}`))),
       );
       const backgroundsLoaded = await Promise.all(
-        backgroundImages.map((x) => loadImage(`/assets/itemsBg/${x}`)),
+        backgroundImages.map((x) => loadImage(asset(`assets/itemsBg/${x}`))),
       );
 
       setImages({

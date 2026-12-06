@@ -1,6 +1,6 @@
 import Flag from "./Flag";
 import "./flags.css";
-import { invoke } from "@tauri-apps/api/core";
+import { invoke } from "../../web/invoke";
 
 const mpFlags = [
   { offset: 1678, mask: 208 }, // CentralYharnam: xx1x xxxx

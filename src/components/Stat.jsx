@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { asset } from "../web/asset";
 
 function Stat({ stat, editedStats, setEditedStats, width }) {
   const [value, setValue] = useState(stat.value);
@@ -20,7 +21,7 @@ function Stat({ stat, editedStats, setEditedStats, width }) {
         width={32}
         height={32}
         style={{ marginRight: "10px" }}
-        src={`/assets/stats/${stat.name.toLowerCase()}.png`}
+        src={asset(`assets/stats/${stat.name.toLowerCase()}.png`)}
         alt=""
       />
       <div

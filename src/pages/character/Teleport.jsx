@@ -1,4 +1,4 @@
-import { invoke } from "@tauri-apps/api/core";
+import { invoke } from "../../web/invoke";
 
 function Teleport({ setSave, setEditedCoordinates }) {
   async function handleChange(e) {

@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from "react";
-import { invoke } from "@tauri-apps/api/core";
+import { asset } from "../web/asset";
+import { invoke } from "../web/invoke";
 import { getGemPath, getRunePath, getUnique } from "../utils/upgrades";
 import { SaveContext } from "../context/context";
 import { ItemsContext } from "../context/itemsContext";
@@ -120,7 +121,7 @@ function EditUpgrade({
                 alignItems: "center",
                 width: "375px",
                 height: "375px",
-                background: `url(/assets/gems/gem_bg.png)`,
+                background: `url(${asset("assets/gems/gem_bg.png")})`,
                 backgroundSize: "contain",
                 borderRadius: "5px",
               }}
@@ -160,11 +161,7 @@ function EditUpgrade({
             height: "95%",
             width: "371px",
             borderRadius: "0px",
-            background: `url(/assets/${
-              upgrade_type === "Gem"
-                ? "gems/gem_effects_bg"
-                : "runes/rune_effects_bg"
-            }.png)`,
+            background: `url(${asset(`assets/${upgrade_type === "Gem" ? "gems/gem_effects_bg" : "runes/rune_effects_bg"}.png`)})`,
             backgroundRepeat: "no-repeat",
           }}
         >
@@ -285,7 +282,7 @@ function EditUpgrade({
                     left: -29,
                     width: "350px",
                     height: "1px",
-                    background: `url(/assets/line.png)`,
+                    background: `url(${asset("assets/line.png")})`,
                   }}
                 ></div>
               </div>

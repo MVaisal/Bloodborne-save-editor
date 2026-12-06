@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { asset } from "../../web/asset";
 import useDraw from "../../utils/useDraw";
 import ShapeSelector from "../../components/ShapeSelector";
 
@@ -54,7 +55,7 @@ function EquippedGem({
         style={{
           position: "relative",
           padding: "1rem",
-          backgroundImage: "url(/assets/gems/gem_bg.png)",
+          backgroundImage: `url(${asset("assets/gems/gem_bg.png")})`,
           backgroundSize: "contain",
         }}
         onClick={() => {

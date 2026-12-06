@@ -1,4 +1,5 @@
 import { useContext } from "react";
+import { asset } from "../web/asset";
 import { ImagesContext } from "../context/imagesContext";
 
 function useDraw() {
@@ -293,9 +294,9 @@ function useDraw() {
     const normalized = name.toLowerCase().replaceAll(" ", "_");
 
     if (shape === "Oath") {
-      return `/assets/runes/oath/${normalized}.png`;
+      return asset(`assets/runes/oath/${normalized}.png`);
     } else {
-      return `/assets/runes/${removeRunePrefix(normalized)}/${rating}.png`;
+      return asset(`assets/runes/${removeRunePrefix(normalized)}/${rating}.png`);
     }
   }
 
@@ -329,12 +330,10 @@ function useDraw() {
   }
 
   function getGemPath(effects, shape, level, unique, cursed) {
-    if (unique) return `/assets/gems/unique/${unique.image}.png`;
+    if (unique) return asset(`assets/gems/unique/${unique.image}.png`);
 
     const color = getGemColor(effects[0][1]);
-    return `/assets/gems/${shape.toLowerCase()}/${color}/${
-      cursed ? "cursed_" : ""
-    }${level}.png`;
+    return asset(`assets/gems/${shape.toLowerCase()}/${color}/${cursed ? "cursed_" : ""}${level}.png`);
   }
 
   function getGemColor(primaryEffect) {
