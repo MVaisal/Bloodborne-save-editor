@@ -54,7 +54,7 @@ function EquippedGem({
         style={{
           position: "relative",
           padding: "1rem",
-          backgroundImage: "url(/assets/gems/gem_bg.png)",
+          backgroundImage: "url(${import.meta.env.BASE_URL}assets/gems/gem_bg.png)",
           backgroundSize: "contain",
         }}
         onClick={() => {

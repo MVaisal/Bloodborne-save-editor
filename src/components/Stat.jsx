@@ -20,7 +20,7 @@ function Stat({ stat, editedStats, setEditedStats, width }) {
         width={32}
         height={32}
         style={{ marginRight: "10px" }}
-        src={`/assets/stats/${stat.name.toLowerCase()}.png`}
+        src={`${import.meta.env.BASE_URL}assets/stats/${stat.name.toLowerCase()}.png`}
         alt=""
       />
       <div

@@ -1,18 +1,13 @@
 import { invoke } from "@tauri-apps/api/core";
 import { basename } from "@tauri-apps/api/path";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import * as dialog from "@tauri-apps/plugin-dialog";
 
 function Nav({ setLoading, setSave, save }) {
   const [name, setName] = useState("");
 
-  async function readFile() {
+  async function loadSave(selectedPath) {
     try {
-      const selectedPath = await dialog.open({
-        multiple: false,
-        title: "Character data",
-      });
-      if (!selectedPath) return;
       if (save) setSave(null);
       setLoading(true);
 
@@ -34,6 +29,32 @@ function Nav({ setLoading, setSave, save }) {
       setLoading(false);
     }
   }
+
+  async function readFile() {
+    const selectedPath = await dialog.open({
+      multiple: false,
+      title: "Character data",
+    });
+    if (!selectedPath) return;
+    await loadSave(selectedPath);
+  }
+
+  // Web only: open a save by dropping the file anywhere on the page.
+  useEffect(() => {
+    if (!import.meta.env.VITE_WEB) return;
+    const onDragOver = (e) => e.preventDefault();
+    const onDrop = (e) => {
+      e.preventDefault();
+      const file = e.dataTransfer?.files?.[0];
+      if (file) loadSave(file);
+    };
+    window.addEventListener("dragover", onDragOver);
+    window.addEventListener("drop", onDrop);
+    return () => {
+      window.removeEventListener("dragover", onDragOver);
+      window.removeEventListener("drop", onDrop);
+    };
+  });
 
   async function saveChanges() {
     try {
@@ -61,6 +82,14 @@ function Nav({ setLoading, setSave, save }) {
       <button disabled={save == null ? true : false} onClick={saveChanges}>
         Save
       </button>
+      {import.meta.env.VITE_WEB && (
+        <button
+          disabled={save == null ? true : false}
+          onClick={() => dialog.downloadBackup?.()}
+        >
+          Backup
+        </button>
+      )}
     </nav>
   );
 }

@@ -2,7 +2,11 @@ import "./App.css";
 
 import { useEffect, useState } from "react";
 import Nav from "./components/Nav";
-import { BrowserRouter as Router } from "react-router-dom";
+import { BrowserRouter, HashRouter } from "react-router-dom";
+
+// Hash routing on the web build (static hosting has no SPA fallback);
+// the Tauri app keeps BrowserRouter.
+const Router = import.meta.env.VITE_WEB ? HashRouter : BrowserRouter;
 import { invoke } from "@tauri-apps/api/core";
 import Main from "./pages/main/Main";
 import { ImagesProvider } from "./context/imagesContext";

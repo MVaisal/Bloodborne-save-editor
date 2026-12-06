@@ -120,7 +120,7 @@ function EditUpgrade({
                 alignItems: "center",
                 width: "375px",
                 height: "375px",
-                background: `url(/assets/gems/gem_bg.png)`,
+                background: `url(${import.meta.env.BASE_URL}assets/gems/gem_bg.png)`,
                 backgroundSize: "contain",
                 borderRadius: "5px",
               }}
@@ -160,7 +160,7 @@ function EditUpgrade({
             height: "95%",
             width: "371px",
             borderRadius: "0px",
-            background: `url(/assets/${
+            background: `url(${import.meta.env.BASE_URL}assets/${
               upgrade_type === "Gem"
                 ? "gems/gem_effects_bg"
                 : "runes/rune_effects_bg"
@@ -285,7 +285,7 @@ function EditUpgrade({
                     left: -29,
                     width: "350px",
                     height: "1px",
-                    background: `url(/assets/line.png)`,
+                    background: `url(${import.meta.env.BASE_URL}assets/line.png)`,
                   }}
                 ></div>
               </div>

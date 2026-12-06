@@ -34,3 +34,5 @@ graphify-out/
 scripts/*
 !scripts/build-wasm.sh
 crates/*/target/
+# Web build output
+dist-web/
