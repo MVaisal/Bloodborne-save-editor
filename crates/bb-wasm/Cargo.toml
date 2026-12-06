@@ -1,0 +1,23 @@
+[package]
+name = "bb-wasm"
+version = "0.11.1"
+description = "Bloodborne save editor core compiled to WebAssembly (web port of the Tauri app)."
+authors = ["Noxde", "Valentino Amato"]
+license = "GPL-3.0"
+repository = "https://github.com/Noxde/Bloodborne-save-editor"
+edition = "2021"
+rust-version = "1.60"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+wasm-bindgen = "0.2"
+
+# wasm-opt (binaryen) is disabled: the build VM cannot download
+# binaryen, and the Rust release profile already optimizes the code.
+# Re-enable by removing this section if binaryen is available.
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = false

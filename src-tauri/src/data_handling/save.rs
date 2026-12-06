@@ -31,9 +31,33 @@ pub struct SaveData {
 
 impl SaveData {
     pub fn build(save_path: &str, resources_path: PathBuf) -> Result<SaveData, Error> {
-        let mut file = FileData::build(save_path, resources_path)?;
-        let stats = stats::new(&file).unwrap();
-        let bosses = bosses::new(&file).unwrap();
+        let file = FileData::build(save_path, resources_path)?;
+        Self::build_from_file_data(file)
+    }
+
+    /// Filesystem-free constructor used by the WebAssembly port.
+    ///
+    /// Parses a decrypted character save from raw bytes. All JSON
+    /// resources (items, armors, weapons, upgrades, bosses, offsets,
+    /// weapon_params) are embedded with `include_str!`, so no
+    /// `resources_path` is needed.
+    pub fn build_from_bytes(bytes: &[u8]) -> Result<SaveData, Error> {
+        let file = FileData::build_from_bytes(bytes.to_vec())?;
+        Self::build_from_file_data(file)
+    }
+
+    /// Filesystem-free equivalent of saving: returns the current save
+    /// bytes exactly as [`FileData::save`] would write them.
+    pub fn to_bytes(&self) -> Vec<u8> {
+        self.file.to_bytes()
+    }
+
+    fn build_from_file_data(mut file: FileData) -> Result<SaveData, Error> {
+        // Errors are propagated instead of unwrapped so malformed web
+        // input yields the make_save error message instead of a panic;
+        // valid saves behave exactly as before.
+        let stats = stats::new(&file).map_err(Error::IoError)?;
+        let bosses = bosses::new(&file).map_err(Error::IoError)?;
         let mut upgrades = parse_upgrades(&file);
         let mut slots = parse_equipped_gems(&mut file, &mut upgrades);
         let inventory = Inventory::build(
@@ -53,7 +77,7 @@ impl SaveData {
         let username = Username::build(&file);
         let death_count = file.get_death_count();
         let playtime = file.get_playtime();
-        let position = Pos::new(&file).unwrap();
+        let position = Pos::new(&file)?;
 
         Ok(SaveData {
             file,

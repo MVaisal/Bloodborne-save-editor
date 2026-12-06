@@ -4,21 +4,24 @@ use std::{
     io::Read,
 };
 
-pub fn export(file_data: &FileData, path: &str) -> Result<(), Error> {
+/// Filesystem-free appearance export used by the WebAssembly port:
+/// returns the appearance bytes exactly as [`export`] writes them.
+pub fn export_bytes(file_data: &FileData) -> Vec<u8> {
     let mut export_bytes = Vec::new();
     export_bytes.extend_from_slice(
         &file_data.bytes[file_data.offsets.appearance.0..=file_data.offsets.appearance.1],
     );
-
-    fs::write(path, &export_bytes).map_err(Error::IoError)
+    export_bytes
 }
 
-pub fn import(file_data: &mut FileData, path: &str) -> Result<(), Error> {
-    // Read the exported file into a vector of bytes
-    let mut file = File::open(path).map_err(Error::IoError)?;
-    let mut bytes = Vec::new();
+pub fn export(file_data: &FileData, path: &str) -> Result<(), Error> {
+    fs::write(path, &export_bytes(file_data)).map_err(Error::IoError)
+}
 
-    file.read_to_end(&mut bytes).map_err(Error::IoError)?;
+/// Filesystem-free appearance import used by the WebAssembly port:
+/// same size check (`0xEB` bytes, `"Not correct size"`) and same
+/// byte writes as [`import`], but from a byte slice instead of a path.
+pub fn import_bytes(file_data: &mut FileData, bytes: &[u8]) -> Result<(), Error> {
     if bytes.len() != 0xEB {
         return Err(Error::CustomError("Not correct size"));
     }
@@ -28,6 +31,15 @@ pub fn import(file_data: &mut FileData, path: &str) -> Result<(), Error> {
     }
 
     Ok(())
+}
+
+pub fn import(file_data: &mut FileData, path: &str) -> Result<(), Error> {
+    // Read the exported file into a vector of bytes
+    let mut file = File::open(path).map_err(Error::IoError)?;
+    let mut bytes = Vec::new();
+
+    file.read_to_end(&mut bytes).map_err(Error::IoError)?;
+    import_bytes(file_data, &bytes)
 }
 
 #[cfg(test)]

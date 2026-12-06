@@ -31,4 +31,6 @@ flatpak
 repo
 *.flatpak
 graphify-out/
-scripts/
+scripts/*
+!scripts/build-wasm.sh
+crates/*/target/

@@ -1,0 +1,25 @@
+{
+  "name": "bb-wasm",
+  "type": "module",
+  "collaborators": [
+    "Noxde",
+    "Valentino Amato"
+  ],
+  "description": "Bloodborne save editor core compiled to WebAssembly (web port of the Tauri app).",
+  "version": "0.11.1",
+  "license": "GPL-3.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Noxde/Bloodborne-save-editor"
+  },
+  "files": [
+    "bb_wasm_bg.wasm",
+    "bb_wasm.js",
+    "bb_wasm.d.ts"
+  ],
+  "main": "bb_wasm.js",
+  "types": "bb_wasm.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

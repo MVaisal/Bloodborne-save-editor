@@ -45,6 +45,35 @@ impl FileData {
         })
     }
 
+    /// Filesystem-free constructor used by the WebAssembly port.
+    ///
+    /// Behaves exactly like [`FileData::build`] minus the file reading and
+    /// the `.bak` backup copy: empty input is rejected with the same
+    /// message and offsets are searched in the given bytes. All JSON
+    /// resources are embedded with `include_str!`, so `resources_path`
+    /// is left empty and never read.
+    pub fn build_from_bytes(bytes: Vec<u8>) -> Result<FileData, Error> {
+        if bytes.is_empty() {
+            return Err(Error::CustomError("The selected file is empty."));
+        }
+
+        //Search the offsets
+        let offsets = Offsets::build(&bytes)?;
+
+        Ok(FileData {
+            bytes,
+            offsets,
+            resources_path: PathBuf::new(),
+        })
+    }
+
+    /// Filesystem-free equivalent of [`FileData::save`]: returns the
+    /// current save bytes unchanged (no checksum/ISZ recomputation is
+    /// done by `save`, it writes `bytes` as-is, and so does this).
+    pub fn to_bytes(&self) -> Vec<u8> {
+        self.bytes.clone()
+    }
+
     //offset_from_username is value_offset-username_offset
     pub fn get_number(&self, offset_from_username: isize, length: usize) -> u32 {
         let value_offset = (self.offsets.username as isize + offset_from_username) as usize;

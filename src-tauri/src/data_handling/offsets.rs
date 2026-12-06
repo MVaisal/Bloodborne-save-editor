@@ -37,6 +37,11 @@ impl Offsets {
 
         //Get the end offset for the upgrades
         for i in (upgrades_offset.0..(bytes.len())).step_by(40) {
+            // Hardening for the web port: truncated/garbage input must
+            // return an error below instead of panicking on slicing.
+            if i + 16 > bytes.len() {
+                break;
+            }
             let current = &bytes[(i + 8)..(i + 16)];
 
             let is_match =
@@ -50,7 +55,7 @@ impl Offsets {
 
         let mut last_i: usize = 0;
         //Searches for the appearance_start_bytes
-        for i in 0xF000..(bytes.len() - 4) {
+        for i in 0xF000..(bytes.len().saturating_sub(4)) {
             //0xF000: In all the saves i found the save bytes after 0x10000
             if appearance_start_bytes == bytes[i..i + 4] {
                 appearance_offset.0 = i + 4;
@@ -70,7 +75,7 @@ impl Offsets {
         inventory_offset.1 = username_offset + USERNAME_TO_INV_OFFSET + 1983 * 16; // source for the 1984 slots: https://www.bloodborne-wiki.com/2024/02/full-storage-glitch.html
 
         // Find lced offset
-        for i in last_i..(bytes.len() - 1) {
+        for i in last_i..(bytes.len().saturating_sub(3)) {
             if lced_bytes == bytes[i..i + 4] {
                 lced_offset = i;
                 break;
